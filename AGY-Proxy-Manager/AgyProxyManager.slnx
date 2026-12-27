@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AgyProxyManager.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmokeTests.csproj" />
+  </Folder>
+</Solution>

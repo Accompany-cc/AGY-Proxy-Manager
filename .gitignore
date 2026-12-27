@@ -1,0 +1,26 @@
+# Local device lists and migration notes
+/使用说明.txt
+/工程交接文档.md
+.cursor/
+.vs/
+.env
+.env.*
+settings.json
+*.bak
+*.log
+*.pem
+*.key
+*.pfx
+
+# Local builds and distribution archives
+bin/
+obj/
+dist/
+*.exe
+*.msi
+*.msix
+*.dll
+*.pdb
+*.zip
+*.7z
+*.tar.gz

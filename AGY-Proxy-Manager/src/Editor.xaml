@@ -1,0 +1,36 @@
+<Window x:Class="AgyProxyManager.Editor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource Shell}" WindowStartupLocation="CenterOwner" Width="472" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False">
+    <StackPanel Margin="26,20,26,24">
+        <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,18"/>
+        <StackPanel x:Name="DevicePanel">
+            <TextBlock Text="设备名称（可选）"/><TextBox x:Name="DeviceName" MaxLength="60"/>
+            <TextBlock Text="主机地址或 SSH 别名"/><TextBox x:Name="Host" MaxLength="253"/>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="SSH 用户（可选）"/><TextBox x:Name="User"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="SSH 端口（可选）"/><TextBox x:Name="Port" MaxLength="5"/></StackPanel>
+            </Grid>
+            <TextBlock Text="远端代理端口"/><TextBox x:Name="RemotePort" MaxLength="5" Text="17890"/>
+            <CheckBox x:Name="EnabledBox" IsChecked="True" Content="启动时为这台设备准备 SSH 隧道"/>
+            <TextBlock TextWrapping="Wrap" Margin="0,12,0,0" Style="{StaticResource Caption}" Text="用户名和 SSH 端口留空时使用 OpenSSH 配置。首次连接请先在终端核对主机指纹，并配置免交互登录。"/>
+        </StackPanel>
+        <StackPanel x:Name="OptionsPanel" Visibility="Collapsed">
+            <TextBlock Text="本地 HTTP / 混合代理端口"/><TextBox x:Name="ProxyPort" MaxLength="5"/>
+            <TextBlock TextWrapping="Wrap" Style="{StaticResource Caption}" Text="留空自动读取 Aurora Slim，读取失败时使用 29290。手动指定时仍只连接 127.0.0.1。"/>
+            <TextBlock Margin="0,18,0,0" Text="远端健康检查间隔"/>
+            <ComboBox x:Name="HealthInterval" Padding="7,4" Margin="0,5,0,8">
+                <ComboBoxItem Content="5 分钟（推荐）"/>
+                <ComboBoxItem Content="1 分钟"/>
+            </ComboBox>
+            <TextBlock TextWrapping="Wrap" Style="{StaticResource Caption}" Text="仅影响稳定运行时的远端检查。SSH 保活、断线恢复和手动刷新不受影响。"/>
+            <TextBlock Margin="0,24,0,0" Text="Antigravity.exe 路径（留空自动检测）"/>
+            <DockPanel><Button DockPanel.Dock="Right" Content="浏览" Margin="8,5,0,14" Click="Browse"/><TextBox x:Name="Executable"/></DockPanel>
+            <TextBlock Text="设置仅对新启动的会话生效。" Style="{StaticResource Caption}"/>
+        </StackPanel>
+        <TextBlock x:Name="ErrorHint" Foreground="#A53215" TextWrapping="Wrap" Margin="0,12,0,8"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="取消" IsCancel="True" MinWidth="84"/>
+            <Button Content="保存" Margin="10,0,0,0" Style="{StaticResource Primary}" MinWidth="84" Click="Save" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
