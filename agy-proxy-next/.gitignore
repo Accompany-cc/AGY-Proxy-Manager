@@ -1,0 +1,14 @@
+/node_modules/
+/dist/
+/src-tauri/target/
+/src-tauri/gen/
+/validation/bin/
+/validation/obj/
+/validation/results/
+/validation/session-*/
+/validation/*.log
+/validation/*.jsonl
+/validation/*.tmp
+/validation/*.out
+/validation/*.err
+/validation/watch-*

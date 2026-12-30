@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AGY Proxy Manager V3",
+  "version": "0.3.0",
+  "identifier": "dev.agyproxy.manager.v3",
+  "build": { "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
+  "app": {
+    "windows": [{
+      "label": "main",
+      "title": "AGY Proxy Manager",
+      "center": true,
+      "width": 1000,
+      "height": 740,
+      "minWidth": 820,
+      "minHeight": 580,
+      "visible": false
+    }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/app.ico"],
+    "resources": { "../../LICENSE": "LICENSE.txt" },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese"],
+        "compression": "lzma"
+      }
+    }
+  }
+}
